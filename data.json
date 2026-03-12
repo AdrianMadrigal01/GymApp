@@ -1,0 +1,342 @@
+{
+  "workouts": {
+    "PUSH": {
+      "focus": "Press inclinado, militar, trícep y laterales.",
+      "exercises": [
+        {
+          "id": "push-1",
+          "name": "Press inclinado mancuernas",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "90 lb",
+          "reps": 8
+        },
+        {
+          "id": "push-2",
+          "name": "Press militar mancuernas",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "75 lb",
+          "reps": 10
+        },
+        {
+          "id": "push-3",
+          "name": "Trícep unilateral",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "30 kg",
+          "reps": 8
+        },
+        {
+          "id": "push-4",
+          "name": "Laterales mancuernas",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "40 lb",
+          "reps": 7
+        },
+        {
+          "id": "push-5",
+          "name": "Trasnuca V trícep",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "65",
+          "reps": 7
+        },
+        {
+          "id": "push-6",
+          "name": "Pec fly",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "+40",
+          "reps": 7
+        },
+        {
+          "id": "push-7",
+          "name": "TTB",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "",
+          "reps": 17
+        }
+      ]
+    },
+    "PULL": {
+      "focus": "Pulldown, remos, bíceps y curl.",
+      "exercises": [
+        {
+          "id": "pull-1",
+          "name": "Pulldown abierto",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "23b",
+          "reps": 5
+        },
+        {
+          "id": "pull-2",
+          "name": "Remo T",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "80 kg",
+          "reps": 8
+        },
+        {
+          "id": "pull-3",
+          "name": "Remo unilateral",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "90",
+          "reps": 6
+        },
+        {
+          "id": "pull-4",
+          "name": "Posterior mancuernas",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "55 lb",
+          "reps": 9
+        },
+        {
+          "id": "pull-5",
+          "name": "Curl predicador",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "39 lb",
+          "reps": 6
+        },
+        {
+          "id": "pull-6",
+          "name": "Curl polea barra",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "60 kg",
+          "reps": 4
+        },
+        {
+          "id": "pull-7",
+          "name": "Martillos unilateral",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "20 kg",
+          "reps": 8
+        }
+      ]
+    },
+    "LEGS": {
+      "focus": "Legs A — Femoral, extensión, hack, RDL, aductores y pantorrilla.",
+      "exercises": [
+        {
+          "id": "legs-1",
+          "name": "Femoral sentado",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "+15 kg",
+          "reps": 6
+        },
+        {
+          "id": "legs-2",
+          "name": "Leg extension",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "+35 kg",
+          "reps": 7
+        },
+        {
+          "id": "legs-3",
+          "name": "Hack",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "200",
+          "reps": 7
+        },
+        {
+          "id": "legs-4",
+          "name": "Pendular",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "40",
+          "reps": 6
+        },
+        {
+          "id": "legs-5",
+          "name": "RDL",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "65",
+          "reps": 8
+        },
+        {
+          "id": "legs-6",
+          "name": "Aductores",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "FS",
+          "reps": 8
+        },
+        {
+          "id": "legs-7",
+          "name": "Pantorrilla prensa",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "450",
+          "reps": 2
+        }
+      ]
+    },
+    "UPPER": {
+      "focus": "Full upper — espalda, pecho, hombros, bíceps y trícep.",
+      "exercises": [
+        {
+          "id": "upper-1",
+          "name": "Pulldown neutro",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "23b",
+          "reps": 7
+        },
+        {
+          "id": "upper-2",
+          "name": "Remo Gironda prono",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "150",
+          "reps": 5
+        },
+        {
+          "id": "upper-3",
+          "name": "Press inclinado Smith",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "35",
+          "reps": 8
+        },
+        {
+          "id": "upper-4",
+          "name": "Press máquina",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "250",
+          "reps": 0
+        },
+        {
+          "id": "upper-5",
+          "name": "Press militar Hammer",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "50 kg",
+          "reps": 6
+        },
+        {
+          "id": "upper-6",
+          "name": "JM Press",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "35",
+          "reps": 7
+        },
+        {
+          "id": "upper-7",
+          "name": "Laterales",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "120",
+          "reps": 5
+        },
+        {
+          "id": "upper-8",
+          "name": "Curl unilateral polea",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "32 kg",
+          "reps": 9
+        },
+        {
+          "id": "upper-9",
+          "name": "Trícep polea barra",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "70",
+          "reps": 10
+        },
+        {
+          "id": "upper-10",
+          "name": "Curl martillo polea",
+          "sets": 1,
+          "rest": "descanso",
+          "weight": "11b",
+          "reps": 6
+        }
+      ]
+    },
+    "LOWER": {
+      "focus": "Legs B — Femoral, extensión unilateral, prensa, aductores y pantorrilla.",
+      "exercises": [
+        {
+          "id": "lower-1",
+          "name": "Femoral acostado",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "+15 kg",
+          "reps": 6
+        },
+        {
+          "id": "lower-2",
+          "name": "Leg extension unilateral",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "14b",
+          "reps": 4
+        },
+        {
+          "id": "lower-3",
+          "name": "Leg press",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "350 lb",
+          "reps": 5
+        },
+        {
+          "id": "lower-4",
+          "name": "Prensa",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "210 kg",
+          "reps": 7
+        },
+        {
+          "id": "lower-5",
+          "name": "Aductores",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "Fs",
+          "reps": 7
+        },
+        {
+          "id": "lower-6",
+          "name": "Abductores",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "49 kg",
+          "reps": 9
+        },
+        {
+          "id": "lower-7",
+          "name": "Roman extension",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "90 lb",
+          "reps": 8
+        },
+        {
+          "id": "lower-8",
+          "name": "Pantorrilla",
+          "sets": 2,
+          "rest": "descanso",
+          "weight": "430 lb",
+          "reps": 8
+        }
+      ]
+    }
+  },
+  "prs": []
+}

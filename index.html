@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYM TRACKER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1d16;
+    --bg2: #22261c;
+    --bg3: #2a2e22;
+    --border: #3a3f2e;
+    --accent: #c8f500;
+    --accent-dim: #a0c400;
+    --text: #e8ead8;
+    --text-dim: #8a9070;
+    --text-muted: #5a6048;
+    --input-bg: #2e3226;
+    --red: #ff4444;
+    --green: #44cc66;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 18px; letter-spacing: 0.05em;
+  }
+  .logo-icon {
+    width: 32px; height: 32px; background: var(--accent);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    width: 32px; height: 32px; border: 1px solid var(--border);
+    border-radius: 50%; background: var(--bg3); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim); transition: all 0.15s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .avatar {
+    width: 32px; height: 32px; background: var(--accent); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 11px; color: #1a1d16;
+  }
+
+  /* MAIN */
+  main { flex: 1; padding: 28px 20px 32px; max-width: 860px; width: 100%; margin: 0 auto; }
+
+  .date-label {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--accent); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .day-title {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+    font-size: clamp(48px, 10vw, 72px); line-height: 1;
+    letter-spacing: -0.02em; margin-bottom: 6px;
+  }
+  .day-focus { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+
+  /* TABS */
+  .day-tabs { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+  .day-tab {
+    padding: 7px 16px; border: 1px solid var(--border); border-radius: 4px;
+    background: transparent; color: var(--text-dim);
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 13px; letter-spacing: 0.06em; cursor: pointer; transition: all 0.15s;
+  }
+  .day-tab:hover { border-color: var(--text-dim); color: var(--text); }
+  .day-tab.active { background: var(--accent); border-color: var(--accent); color: #1a1d16; }
+
+  /* HINT */
+  .hint { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; }
+  .hint span { color: var(--accent-dim); }
+
+  /* EXERCISE CARD */
+  .exercise-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden; margin-bottom: 20px;
+  }
+
+  /* DESKTOP TABLE HEADER */
+  .exercise-table-header {
+    display: grid;
+    grid-template-columns: 28px 1fr 140px 75px 105px;
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    color: var(--text-muted); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; gap: 8px; align-items: center;
+  }
+
+  /* DESKTOP ROW */
+  .exercise-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 140px 75px 105px;
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    align-items: center; gap: 8px; transition: background 0.1s;
+  }
+  .exercise-row:last-child { border-bottom: none; }
+  .exercise-row:hover { background: var(--bg3); }
+
+  /* ORDER BUTTONS */
+  .order-btns { display: flex; flex-direction: column; gap: 1px; align-items: center; }
+  .order-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; padding: 2px 5px; border-radius: 3px;
+    font-size: 9px; line-height: 1; transition: color 0.15s;
+  }
+  .order-btn:hover:not(:disabled) { color: var(--accent); }
+  .order-btn:disabled { opacity: 0.15; cursor: default; }
+
+  /* NAME CELL */
+  .name-cell { min-width: 0; }
+  .exercise-name-input {
+    background: transparent; border: 1px solid transparent; border-radius: 4px;
+    color: var(--text); font-family: 'Barlow', sans-serif; font-weight: 600;
+    font-size: 14px; padding: 4px 6px; width: 100%; outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .exercise-name-input:hover { border-color: var(--border); background: var(--input-bg); }
+  .exercise-name-input:focus { border-color: var(--accent); background: var(--input-bg); }
+  .exercise-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; padding-left: 7px; }
+
+  /* WEIGHT */
+  .weight-input {
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 4px;
+    color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 15px; text-align: center; padding: 6px 6px; width: 100%; outline: none;
+    transition: border-color 0.15s;
+  }
+  .weight-input:hover, .weight-input:focus { border-color: var(--accent); background: #333d26; }
+  .weight-input::placeholder { color: var(--text-muted); font-size: 11px; font-weight: 400; font-family: 'Barlow', sans-serif; }
+
+  /* REPS */
+  .num-input {
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 4px;
+    color: var(--accent); font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 16px; text-align: center; padding: 6px 4px; width: 100%; outline: none;
+    transition: border-color 0.15s;
+  }
+  .num-input:hover, .num-input:focus { border-color: var(--accent); background: #333d26; }
+
+  /* ACTION */
+  .action-cell { display: flex; align-items: center; gap: 5px; }
+  .save-btn {
+    display: flex; align-items: center; gap: 4px; padding: 5px 10px;
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 4px;
+    color: var(--text-dim); font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    cursor: pointer; transition: all 0.15s; font-family: 'Barlow', sans-serif; white-space: nowrap;
+  }
+  .save-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .save-btn.saved { border-color: var(--green) !important; color: var(--green) !important; }
+  .save-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+  .delete-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; padding: 5px; border-radius: 3px; transition: color 0.15s;
+    display: flex; align-items: center; flex-shrink: 0;
+  }
+  .delete-btn:hover { color: var(--red); }
+
+  /* ADD ROW */
+  .add-exercise-row {
+    padding: 13px 16px; border-top: 1px dashed var(--border);
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; color: var(--text-muted); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.06em; cursor: pointer; transition: color 0.15s;
+  }
+  .add-exercise-row:hover { color: var(--accent); }
+
+  /* QUICK ADD */
+  .quick-add {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 20px;
+  }
+  .quick-add-label {
+    color: var(--text-muted); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .quick-add-grid { display: grid; grid-template-columns: 1fr 75px 75px auto; gap: 8px; align-items: end; }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  .text-input {
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 4px;
+    color: var(--text); font-family: 'Barlow', sans-serif; font-size: 13px;
+    padding: 8px 10px; outline: none; transition: border-color 0.15s; width: 100%;
+  }
+  .text-input::placeholder { color: var(--text-muted); }
+  .text-input:focus { border-color: var(--accent); }
+  .add-session-btn {
+    background: var(--accent); border: none; border-radius: 4px; color: #1a1d16;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 13px;
+    letter-spacing: 0.08em; padding: 9px 14px; cursor: pointer; white-space: nowrap; transition: background 0.15s;
+  }
+  .add-session-btn:hover { background: var(--accent-dim); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; background: var(--bg2);
+  }
+  .footer-status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .footer-link { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; cursor: pointer; transition: color 0.15s; }
+  .footer-link:hover { color: var(--accent); }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 16px;
+    background: var(--bg3); border: 1px solid var(--accent); border-radius: 6px;
+    padding: 10px 16px; color: var(--accent); font-size: 13px; font-weight: 600;
+    opacity: 0; transform: translateY(8px); transition: all 0.2s; z-index: 999; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* =========================================
+     MOBILE (max-width: 600px)
+     Nombre completo como texto — toca para editar
+     ========================================= */
+  @media (max-width: 600px) {
+    main { padding: 20px 12px 32px; }
+    .exercise-table-header { display: none; }
+    .hint { display: none; }
+    .day-title { font-size: 52px; }
+
+    /* Row becomes flex column */
+    .exercise-row {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px;
+      gap: 0;
+    }
+
+    /* Hide desktop-only grid cells */
+    .exercise-row > .order-btns,
+    .exercise-row > .name-cell,
+    .exercise-row > .weight-input,
+    .exercise-row > .num-input,
+    .exercise-row > .action-cell { display: none; }
+
+    /* LINE 1: order buttons + name */
+    .row-line1 {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .row-line1 .order-btns { flex-shrink: 0; padding-top: 3px; }
+    .row-line1 .mob-name-cell { flex: 1; min-width: 0; }
+
+    /* Name shown as plain text — full wrap, no truncation */
+    .name-label {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.35;
+      padding: 3px 6px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      word-break: break-word;
+      white-space: normal;       /* KEY: allows full wrap */
+    }
+    .name-label:active { background: var(--input-bg); border-color: var(--border); }
+
+    /* Input hidden by default, shown when editing */
+    .mob-name-cell .exercise-name-input { display: none; width: 100%; font-size: 15px; }
+    .mob-name-cell.editing .name-label { display: none; }
+    .mob-name-cell.editing .exercise-name-input { display: block; }
+
+    /* LINE 2: peso + reps + save + delete */
+    .row-line2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 32px;
+    }
+    .row-line2 .weight-input { flex: 1; min-width: 0; font-size: 14px; }
+    .row-line2 .num-input    { width: 64px; flex-shrink: 0; font-size: 14px; }
+    .row-line2 .action-cell  { flex-shrink: 0; }
+
+    /* Quick add stacks on mobile */
+    .quick-add-grid { grid-template-columns: 1fr 1fr; }
+    .quick-add-grid .add-session-btn { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">💪</div>
+    GYM TRACKER
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="exportData()" title="Exportar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </button>
+    <div class="avatar">YOU</div>
+  </div>
+</header>
+
+<main>
+  <div class="date-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span id="current-date">—</span>
+  </div>
+  <div class="day-title" id="day-title">PUSH DAY</div>
+  <div class="day-focus" id="day-focus"></div>
+
+  <div class="day-tabs">
+    <button class="day-tab active" data-day="PUSH">PUSH</button>
+    <button class="day-tab" data-day="PULL">PULL</button>
+    <button class="day-tab" data-day="LEGS">LEGS</button>
+    <button class="day-tab" data-day="UPPER">UPPER</button>
+    <button class="day-tab" data-day="LOWER">LOWER</button>
+  </div>
+
+  <div class="hint">
+    Peso: escribe con unidad → <span>85 kg</span> o <span>185 lb</span> &nbsp;|&nbsp;
+    Nombre: edita directo &nbsp;|&nbsp; Orden: <span>▲ ▼</span>
+  </div>
+
+  <div class="exercise-card">
+    <div class="exercise-table-header">
+      <span></span>
+      <span>EJERCICIO</span>
+      <span style="text-align:center">PESO</span>
+      <span style="text-align:center">REPS</span>
+      <span>ACCIÓN</span>
+    </div>
+    <div id="exercise-list"></div>
+    <div class="add-exercise-row" id="add-exercise-trigger">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      AGREGAR EJERCICIO
+    </div>
+  </div>
+
+  <div class="quick-add">
+    <div class="quick-add-label">Agregar ejercicio rápido</div>
+    <div class="quick-add-grid">
+      <div class="field-group">
+        <div class="field-label">Nombre</div>
+        <input type="text" class="text-input" id="qa-name" placeholder="ej. Pec Deck">
+      </div>
+      <div class="field-group">
+        <div class="field-label">Sets</div>
+        <input type="number" class="text-input" id="qa-sets" placeholder="3" min="1" max="10">
+      </div>
+      <div class="field-group">
+        <div class="field-label">Reps</div>
+        <input type="number" class="text-input" id="qa-reps" placeholder="12" min="1" max="100">
+      </div>
+      <button class="add-session-btn" id="add-session-btn">+ AGREGAR</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-status">
+    <div class="status-dot"></div>
+    <span>API ONLINE · 127.0.0.1:5000</span>
+  </div>
+  <span class="footer-link" onclick="exportData()">EXPORT DATA</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '';
+let currentDay = 'PUSH';
+let currentData = null;
+
+async function init() {
+  updateDate();
+  await loadWorkout(currentDay);
+}
+
+function updateDate() {
+  const now = new Date();
+  const days = ['DOMINGO','LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO'];
+  const months = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  document.getElementById('current-date').textContent =
+    days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate();
+}
+
+async function loadWorkout(day) {
+  try {
+    const res = await fetch('/api/workouts/' + day);
+    const data = await res.json();
+    currentData = data;
+    renderExercises(data.exercises);
+    document.getElementById('day-title').textContent = day + ' DAY';
+    document.getElementById('day-focus').textContent = 'Focus: ' + data.focus;
+  } catch(e) { console.error(e); }
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+    .replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderExercises(exercises) {
+  const list = document.getElementById('exercise-list');
+  const last = exercises.length - 1;
+  let html = '';
+
+  exercises.forEach(function(ex, idx) {
+    const disUp   = idx === 0    ? 'disabled' : '';
+    const disDown = idx === last ? 'disabled' : '';
+    const exId = ex.id;
+    const exName = esc(ex.name);
+    const exWeight = esc(String(ex.weight));
+    const exReps = ex.reps;
+    const exMeta = ex.sets + ' sets &middot; ' + ex.rest;
+
+    html += '<div class="exercise-row" id="row-' + exId + '">';
+
+    // ── DESKTOP cells (grid children) ──
+    html += '<div class="order-btns">';
+    html += '<button class="order-btn" onclick="moveExercise(\'' + exId + '\',-1)" ' + disUp + '>&#9650;</button>';
+    html += '<button class="order-btn" onclick="moveExercise(\'' + exId + '\',1)" '  + disDown + '>&#9660;</button>';
+    html += '</div>';
+
+    html += '<div class="name-cell">';
+    html += '<input type="text" class="exercise-name-input" value="' + exName + '" data-id="' + exId + '" data-field="name" onchange="markUnsaved(\'' + exId + '\')">';
+    html += '<div class="exercise-meta">' + exMeta + '</div>';
+    html += '</div>';
+
+    html += '<input type="text" class="weight-input" value="' + exWeight + '" placeholder="ej: 85 kg" data-id="' + exId + '" data-field="weight" onchange="markUnsaved(\'' + exId + '\')">';
+    html += '<input type="number" class="num-input" value="' + exReps + '" data-id="' + exId + '" data-field="reps" min="1" onchange="markUnsaved(\'' + exId + '\')">';
+
+    html += '<div class="action-cell">';
+    html += '<button class="save-btn" onclick="saveExercise(\'' + exId + '\')" id="save-' + exId + '">';
+    html += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>SAVE</button>';
+    html += '<button class="delete-btn" onclick="deleteExercise(\'' + exId + '\')" title="Eliminar">';
+    html += '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>';
+    html += '</div>';
+
+    // ── MOBILE two-line layout ──
+    html += '<div class="row-line1">';
+    html += '  <div class="order-btns">';
+    html += '    <button class="order-btn" onclick="moveExercise(\'' + exId + '\',-1)" ' + disUp + '>&#9650;</button>';
+    html += '    <button class="order-btn" onclick="moveExercise(\'' + exId + '\',1)" '  + disDown + '>&#9660;</button>';
+    html += '  </div>';
+    html += '  <div class="mob-name-cell" id="mobname-' + exId + '">';
+    // Label shows full name — no truncation possible since it's a div
+    html += '    <div class="name-label" onclick="startEditName(\'' + exId + '\')">' + exName + '</div>';
+    html += '    <input type="text" class="exercise-name-input" value="' + exName + '" data-id="' + exId + '" data-field="name" onchange="markUnsaved(\'' + exId + '\')" onblur="stopEditName(\'' + exId + '\')">';
+    html += '    <div class="exercise-meta">' + exMeta + '</div>';
+    html += '  </div>';
+    html += '</div>';
+
+    html += '<div class="row-line2">';
+    html += '<input type="text" class="weight-input" value="' + exWeight + '" placeholder="ej: 85 kg" data-id="' + exId + '" data-field="weight" onchange="markUnsaved(\'' + exId + '\')">';
+    html += '<input type="number" class="num-input" value="' + exReps + '" data-id="' + exId + '" data-field="reps" min="1" onchange="markUnsaved(\'' + exId + '\')">';
+    html += '<div class="action-cell">';
+    html += '<button class="save-btn" onclick="saveExercise(\'' + exId + '\')" id="save-m-' + exId + '">';
+    html += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>SAVE</button>';
+    html += '<button class="delete-btn" onclick="deleteExercise(\'' + exId + '\')" title="Eliminar">';
+    html += '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '</div>'; // .exercise-row
+  });
+
+  list.innerHTML = html;
+}
+
+// Tap name label → show input
+function startEditName(id) {
+  var cell = document.getElementById('mobname-' + id);
+  if (!cell) return;
+  cell.classList.add('editing');
+  var inp = cell.querySelector('.exercise-name-input');
+  if (inp) { inp.focus(); inp.select(); }
+}
+
+// Input blur → hide input, update label
+function stopEditName(id) {
+  var cell = document.getElementById('mobname-' + id);
+  if (!cell) return;
+  var inp = cell.querySelector('.exercise-name-input');
+  var lbl = cell.querySelector('.name-label');
+  if (inp && lbl) lbl.textContent = inp.value;
+  cell.classList.remove('editing');
+}
+
+function markUnsaved(id) {
+  ['save-' + id, 'save-m-' + id].forEach(function(bid) {
+    var btn = document.getElementById(bid);
+    if (!btn) return;
+    btn.classList.remove('saved');
+    btn.style.borderColor = 'var(--accent)';
+    btn.style.color = 'var(--accent)';
+  });
+}
+
+function getSaveData(id) {
+  var row = document.getElementById('row-' + id);
+  var all = row.querySelectorAll('[data-id="' + id + '"]');
+  var vals = {};
+  all.forEach(function(inp) {
+    if (inp.value !== '') vals[inp.dataset.field] = inp.value;
+  });
+  return vals;
+}
+
+async function saveExercise(id) {
+  var vals = getSaveData(id);
+  var name   = (vals.name   || '').trim();
+  var weight = (vals.weight || '').trim();
+  var reps   = parseInt(vals.reps) || 0;
+  try {
+    var res = await fetch('/api/workouts/' + currentDay + '/exercises/' + id, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, weight: weight, reps: reps })
+    });
+    if (res.ok) {
+      ['save-' + id, 'save-m-' + id].forEach(function(bid) {
+        var btn = document.getElementById(bid);
+        if (!btn) return;
+        btn.classList.add('saved');
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      });
+      var ex = currentData.exercises.find(function(e) { return e.id === id; });
+      if (ex) { ex.name = name; ex.weight = weight; ex.reps = reps; }
+      showToast('Guardado');
+    }
+  } catch(e) { showToast('Error al guardar'); }
+}
+
+async function moveExercise(id, direction) {
+  var exercises = currentData.exercises;
+  var idx = exercises.findIndex(function(e) { return e.id === id; });
+  var newIdx = idx + direction;
+  if (newIdx < 0 || newIdx >= exercises.length) return;
+  var tmp = exercises[idx]; exercises[idx] = exercises[newIdx]; exercises[newIdx] = tmp;
+  try {
+    var res = await fetch('/api/workouts/' + currentDay + '/reorder', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ exercises: exercises })
+    });
+    if (res.ok) { currentData.exercises = exercises; renderExercises(exercises); showToast('Orden actualizado'); }
+  } catch(e) { showToast('Error al reordenar'); }
+}
+
+async function deleteExercise(id) {
+  if (!confirm('Eliminar este ejercicio?')) return;
+  try {
+    await fetch('/api/workouts/' + currentDay + '/exercises/' + id, { method: 'DELETE' });
+    showToast('Ejercicio eliminado');
+    await loadWorkout(currentDay);
+  } catch(e) { showToast('Error al eliminar'); }
+}
+
+document.getElementById('add-session-btn').addEventListener('click', async function() {
+  var name = document.getElementById('qa-name').value.trim();
+  var sets = parseInt(document.getElementById('qa-sets').value) || 3;
+  var reps = parseInt(document.getElementById('qa-reps').value) || 12;
+  if (!name) { showToast('Ingresa el nombre'); return; }
+  try {
+    var res = await fetch('/api/workouts/' + currentDay + '/exercises', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, sets: sets, rest: 'descanso', weight: '', reps: reps })
+    });
+    if (res.ok) {
+      ['qa-name','qa-sets','qa-reps'].forEach(function(id) { document.getElementById(id).value = ''; });
+      showToast('Ejercicio agregado');
+      await loadWorkout(currentDay);
+    }
+  } catch(e) { showToast('Error al agregar'); }
+});
+
+document.getElementById('qa-name').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') document.getElementById('add-session-btn').click();
+});
+
+document.getElementById('add-exercise-trigger').addEventListener('click', function() {
+  document.getElementById('qa-name').focus();
+  document.querySelector('.quick-add').scrollIntoView({ behavior: 'smooth' });
+});
+
+document.querySelectorAll('.day-tab').forEach(function(btn) {
+  btn.addEventListener('click', async function() {
+    document.querySelectorAll('.day-tab').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentDay = btn.dataset.day;
+    await loadWorkout(currentDay);
+  });
+});
+
+async function exportData() {
+  var res = await fetch('/api/workouts');
+  var data = await res.json();
+  var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'gym-tracker-export.json';
+  a.click(); URL.revokeObjectURL(url);
+  showToast('Datos exportados');
+}
+
+var toastTimeout;
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(function() { t.classList.remove('show'); }, 2200);
+}
+
+init();
+</script>
+</body>
+</html>
